@@ -1,0 +1,39 @@
+{
+	"canisters": {
+		"backend": {
+			"candid": "src/backend/backend.did",
+			"package": "backend",
+			"type": "rust"
+		},
+		"frontend": {
+			"dependencies": ["backend"],
+			"source": ["src/frontend/dist"],
+			"type": "assets",
+			"build": "bun run build"
+		},
+		"icp_ledger_canister": {
+			"type": "custom",
+			"candid": "https://raw.githubusercontent.com/dfinity/ic/b9a0f18dd5d6019e3241f205de797bca0d9cc3f8/rs/rosetta-api/icp_ledger/ledger.did",
+			"wasm": "https://download.dfinity.systems/ic/b9a0f18dd5d6019e3241f205de797bca0d9cc3f8/canisters/ledger-canister.wasm.gz",
+			"remote": {
+				"id": {
+					"ic": "ryjl3-tyaaa-aaaaa-aaaba-cai"
+				}
+			},
+			"specified_id": "ryjl3-tyaaa-aaaaa-aaaba-cai",
+			"init_arg": "(variant { Init = record { minting_account = \"27379ab252bf370294a1dd398219986c3d832e96f47c53d57cac0101f65a90ba\"; initial_values = vec { record { \"27379ab252bf370294a1dd398219986c3d832e96f47c53d57cac0101f65a90ba\"; record { e8s = 10_000_000_000 : nat64; }; }; }; send_whitelist = vec {}; transfer_fee = opt record { e8s = 10_000 : nat64; }; token_symbol = opt \"LICP\"; token_name = opt \"Local ICP\"; } })"
+		},
+		"internet_identity": {
+			"id": "rdmx6-jaaaa-aaaaa-aaadq-cai",
+			"type": "pull"
+		}
+	},
+	"defaults": {
+		"build": {
+			"args": "",
+			"packtool": ""
+		}
+	},
+	"output_env_file": ".env",
+	"version": 1
+}

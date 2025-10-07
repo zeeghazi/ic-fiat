@@ -1,0 +1,44 @@
+{
+	"name": "ic-fiat",
+	"version": "0.1.0",
+	"description": "React application to showcase Stripe and Paypal payments on IC Internet Identity.",
+	"author": "Zeeshan Tariq <zeeshan.ghazi@hotmail.com>",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/zeeghazi/ic-fiat.git"
+	},
+	"bugs": "https://github.com/zeeghazi/ic-fiat/issues",
+	"homepage": "https://github.com/zeeghazi/ic-fiat",
+	"keywords": [
+		"stripe",
+		"paypal",
+		"fiat",
+		"react",
+		"dfinity",
+		"ic",
+		"internet computer",
+		"internet identity"
+	],
+	"engines": {
+		"node": ">=16.0.0",
+		"bun": ">=1.0.0"
+	},
+	"scripts": {
+		"build": "bun run --filter='*' build",
+		"dev": "bun run --filter='*' dev",
+		"typecheck": "bun run --filter='*' typecheck",
+		"format": "biome format --write",
+		"format:check": "biome format",
+		"lint:check": "biome lint",
+		"lint": "biome lint --write",
+		"check": "biome check",
+		"check:fix": "biome check --write"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.2.2"
+	},
+	"type": "module",
+	"workspaces": [
+		"src/frontend"
+	]
+}
